@@ -48,3 +48,14 @@ cd android && ./gradlew assembleDebug
 - Framework preset: Vite
 
 The installed game bundles its runtime assets locally. Internet is not required for gameplay after installation.
+
+
+## Deploy to Cloudflare Pages
+
+1. In Cloudflare, open **Workers & Pages → Create → Pages → Connect to Git**.
+2. Select the `aigptdepai-collab/Energy-Flow` repository and the `main` branch.
+3. Set the build command to `npm run build`.
+4. Set the build output directory to `dist`.
+5. Deploy. The included `wrangler.toml` records the Pages output directory for Wrangler-based workflows.
+
+The Pages site is for browser preview and testing. The Android app bundles the built assets locally and does not require the Pages site or an internet connection to play.
