@@ -2,15 +2,6 @@ name: Android APK
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'src/**'
-      - 'public/**'
-      - 'index.html'
-      - 'package.json'
-      - 'capacitor.config.ts'
-      - '.github/workflows/android.yml'
 
 permissions:
   contents: read
@@ -43,6 +34,7 @@ jobs:
           path: dist/
 
   android:
+    if: github.event_name == 'workflow_dispatch'
     name: Build Android APK
     needs: web
     runs-on: ubuntu-latest
