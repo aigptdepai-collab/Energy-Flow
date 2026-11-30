@@ -12,7 +12,7 @@ let savedState = null;
 try {
   savedState = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
 } catch {
-  localStorage.removeItem(SAVE_KEY);
+  savedState = null;
 }
 
 const game = createGame();
@@ -140,6 +140,7 @@ document.addEventListener('visibilitychange', () => {
 window.addEventListener('pagehide', persist);
 
 render();
+persist();
 startTimer();
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
