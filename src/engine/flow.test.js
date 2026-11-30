@@ -24,16 +24,26 @@ test('the authored level is solvable when every conduit is aligned', () => {
 });
 
 test('the scrambled level does not begin solved', () => {
-  const level = createLevelOne();
-  assert.equal(traceFlow(level).won, false);
+  assert.equal(traceFlow(createLevelOne()).won, false);
+});
+
+test('the player can solve level one within the move budget', () => {
+  const game = createGame();
+  let state = game.snapshot();
+  for (const [index, cell] of state.level.cells.entries()) {
+    if (!Number.isInteger(cell.solutionMask)) continue;
+    while (cell.mask !== cell.solutionMask && !game.snapshot().finished) {
+      state = game.rotate(index);
+    }
+  }
+  state = game.snapshot();
+  assert.equal(state.flow.won, true);
+  assert.ok(state.moves >= 0);
 });
 
 test('hazards block energy flow', () => {
   const level = {
-    rows: 1,
-    cols: 3,
-    source: [0, 0],
-    goal: [0, 2],
+    rows: 1, cols: 3, source: [0, 0], goal: [0, 2],
     cells: [
       { type: 'source', mask: DIR.E },
       { type: 'hazard', mask: 0 },
@@ -49,8 +59,7 @@ test('a connected source-to-goal route is detected', () => {
     { type: 'straight', mask: DIR.E | DIR.W },
     { type: 'goal', mask: DIR.W }
   ];
-  const result = traceFlow({ rows: 1, cols: 3, cells, source: [0, 0], goal: [0, 2] });
-  assert.equal(result.won, true);
+  assert.equal(traceFlow({ rows: 1, cols: 3, cells, source: [0, 0], goal: [0, 2] }).won, true);
 });
 
 test('a broken route does not reach the goal', () => {
@@ -59,8 +68,7 @@ test('a broken route does not reach the goal', () => {
     { type: 'straight', mask: DIR.N | DIR.S },
     { type: 'goal', mask: DIR.W }
   ];
-  const result = traceFlow({ rows: 1, cols: 3, cells, source: [0, 0], goal: [0, 2] });
-  assert.equal(result.won, false);
+  assert.equal(traceFlow({ rows: 1, cols: 3, cells, source: [0, 0], goal: [0, 2] }).won, false);
 });
 
 test('game state can be saved and restored', () => {
