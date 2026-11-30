@@ -32,7 +32,7 @@ test('the player can solve level one within the move budget', () => {
   let state = game.snapshot();
   for (const [index, cell] of state.level.cells.entries()) {
     if (!Number.isInteger(cell.solutionMask)) continue;
-    while (cell.mask !== cell.solutionMask && !game.snapshot().finished) {
+    while (game.snapshot().level.cells[index].mask !== cell.solutionMask && !game.snapshot().finished) {
       state = game.rotate(index);
     }
   }
